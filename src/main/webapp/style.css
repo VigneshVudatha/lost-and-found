@@ -839,6 +839,7 @@ textarea {
 }
 /* ===== Image style for View Items ===== */
 .item-image {
+  display: block;
   width: 100%;
   max-height: 220px;
   object-fit: cover;
@@ -1036,17 +1037,6 @@ button span,
   color: #c7d2fe !important;
   font-size: 14px;
 }
-.item-image {
-  width: 70px;
-  height: 70px;
-  object-fit: cover;
-  border-radius: 14px;
-  margin-right: 16px;
-
-  box-shadow:
-    0 0 15px rgba(56,189,248,0.6),
-    0 0 30px rgba(99,102,241,0.4);
-}
 #searchInput {
   background: rgba(255,255,255,0.08);
   color: white;
@@ -1191,93 +1181,156 @@ button span,
   text-shadow: none !important;
 }
 /* =========================================
-   FORCE VISIBILITY FOR VIEW ITEMS TEXT
-   (FINAL OVERRIDE – DO NOT MOVE)
+   VIEW ITEMS CONTRAST, CARDS & FORM STYLING
    ========================================= */
 
-#view *,
-[data-list] *,
-.item-card *,
-.list-item * {
-  color: #0f172a !important;
-  text-shadow: none !important;
+#view .items-section .section-header h3 {
+  color: #0f172a;
 }
 
-/* Item title */
-#view h3,
+#view .items-section .muted {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+/* Card background & scoped readable dark text (does not override buttons) */
+#view .item-card,
+#view .list-item {
+  background: #ffffff !important;
+  color: #0f172a;
+}
+
+#view .item-card h3,
+#view .item-card h4,
 #view .item-title {
-  color: #020617 !important;
+  color: #020617;
   font-size: 18px;
   font-weight: 800;
+  text-shadow: none;
 }
 
-/* Item meta info */
-#view p,
+#view .item-card p,
 #view .item-meta,
 #view .item-details {
   color: #334155 !important;
   font-size: 14px;
   font-weight: 500;
+  text-shadow: none;
 }
 
-/* Category • location • phone */
-#view span {
-  color: #475569 !important;
+#view .item-card small {
+  color: #475569;
 }
 
-/* Card background fix */
-#view .item-card,
-#view .list-item {
-  background: #ffffff !important;
+#view .item-card span {
+  color: #475569;
 }
-/* ===== FORM INPUT TEXT COLOR FIX ===== */
 
-/* Force input text to black inside forms */
+/* ===== CLAIM / APPROVE BUTTONS & CLAIMS PANEL ===== */
+.btn-claim {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.btn-claim:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4338ca, #4f46e5);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-claim:focus-visible {
+  outline: 2px solid #818cf8;
+  outline-offset: 2px;
+}
+
+.btn-approve {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.btn-approve:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-approve:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn-claim:disabled,
+.btn-approve:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+#view .item-card .btn-primary {
+  color: #ffffff;
+}
+
+#view .item-card .btn-secondary {
+  color: var(--primary);
+}
+
+.claims-panel {
+  margin-top: 8px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  color: #0f172a;
+}
+
+.claims-panel p {
+  color: #334155;
+  margin: 0;
+}
+
+/* ===== CONSISTENT FORM STYLING (<form> and .form) ===== */
+form label,
+.form label {
+  color: var(--gray-700);
+}
+
 form input,
 form textarea,
-form select {
-  color: #000 !important;
-  background-color: #ffffff;
-}
-
-/* Placeholder text (light gray) */
-form input::placeholder,
-form textarea::placeholder {
-  color: #6b7280;
-}
-
-/* On focus (keep text black) */
-form input:focus,
-form textarea:focus,
-form select:focus {
-  color: #000 !important;
-  outline: none;
-  border-color: #7c3aed;
-  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35);
-}
-/* ===== FINAL INPUT TEXT COLOR FIX ===== */
-form input,
-form textarea,
-form select {
+form select,
+.form input,
+.form textarea,
+.form select {
   background-color: #ffffff !important;
-  color: #000000 !important;
+  color: #0f172a !important;
   border: 1px solid #d1d5db;
 }
 
-/* Placeholder */
 form input::placeholder,
-form textarea::placeholder {
+form textarea::placeholder,
+.form input::placeholder,
+.form textarea::placeholder {
   color: #6b7280;
 }
 
-/* Focus state */
 form input:focus,
 form textarea:focus,
-form select:focus {
-  color: #000000 !important;
+form select:focus,
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  color: #0f172a !important;
   background-color: #ffffff !important;
-  border-color: #7c3aed;
-  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35);
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+}
+
+.form-card small {
+  color: var(--gray-600);
 }
 /* ===== FIX: Browse All Items Heading Visibility ===== */
 #view h2,

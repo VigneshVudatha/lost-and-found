@@ -33,7 +33,7 @@
         <button onclick="showSection('home')" class="nav-link active">Home</button>
       <button onclick="openProtectedSection('lost')" class="nav-link">Report Lost</button>
         <button onclick="openProtectedSection('found')" class="nav-link">Report Found</button>
-        <button onclick="showSection('view'); loadItems();" class="nav-link">View Items</button>
+        <button onclick="showSection('view')" class="nav-link">View Items</button>
       </div>
 
       <div class="navbar-auth">
@@ -86,7 +86,7 @@
         <p class="hero-subtitle">Report lost or found items in your community and help reunite people with what matters</p>
         <div class="hero-actions">
           <button onclick="openProtectedSection('lost')" class="btn btn-primary btn-lg">Report Lost Item</button>
-          <button onclick="showSection('view'); loadItems();" class="btn btn-outline btn-lg">Browse Items</button>
+          <button onclick="showSection('view')" class="btn btn-outline btn-lg">Browse Items</button>
         </div>
       </div>
 
@@ -247,19 +247,11 @@
     </section>
 
     <footer class="footer">
-      <p>&copy; </p>
+      <p>&copy; 2026 Lost &amp; Found. Find what matters.</p>
     </footer>
   </main>
 
   <script type="module" src="app.js?v=6"></script>
   <div id="toast" class="toast hidden" aria-live="polite"></div>
-  <div class="hero-glass">
-    <div class="hero-card dark-hero">
-<h1>Find Lost Items Easily</h1>
-<h1 class="gradient-text">Find Lost Items Easily</h1>
-<p class="muted-glow">
-  Report lost or found items in your community and help reunite people with what matters
-</p>
-<button><span>Report Lost Item</span></button>
 </body>
 </html>

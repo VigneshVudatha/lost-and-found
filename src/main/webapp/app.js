@@ -316,7 +316,7 @@ function updateAuthUI() {
 // ============ MAP INITIALIZATION ============
 function getUserLocation(callback) {
   if (!navigator.geolocation) {
-    alert("Location not supported by browser");
+    showToast("Location not supported by browser.", "error");
     callback(20.5937, 78.9629);
     return;
   }
