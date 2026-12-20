@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group = 'com.lostfound'
+version = '0.1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Jakarta Servlet API 6.0 (provided by Apache Tomcat 10.1)
+    providedCompile 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+
+    // MySQL JDBC Driver (retained for upcoming JDBC/MySQL phase)
+    implementation 'com.mysql:mysql-connector-j:26.10.0'
+
+    // JSON serialization/deserialization (used by HealthServlet and API servlets)
+    implementation 'com.google.code.gson:gson:2.15.0'
+
+    // BCrypt password hashing
+    implementation 'org.mindrot:jbcrypt:0.4'
+}
+
+war {
+    archiveFileName = 'lost-and-found.war'
+    // Preserve real modification timestamps so browsers detect updated HTML/CSS/JS
+    // instead of seeing Gradle's reproducible 1980-01-31 epoch timestamp.
+    preserveFileTimestamps = true
+}

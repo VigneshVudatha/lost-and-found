@@ -1,0 +1,21 @@
+# Gradle build output and cache
+.gradle/
+build/
+
+# Local secrets (never commit real DB passwords)
+db.properties
+src/main/resources/db.properties
+lost-and-found-db.properties
+.env
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db

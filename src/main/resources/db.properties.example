@@ -1,0 +1,6 @@
+# Copy this file to an external location (or to src/main/resources/db.properties)
+# and fill in your local MySQL credentials.
+# NEVER commit real passwords to Git.
+db.url=jdbc:mysql://localhost:3306/lost_and_found?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=YOUR_MYSQL_USERNAME
+db.password=YOUR_MYSQL_PASSWORD
