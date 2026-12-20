@@ -1,0 +1,28 @@
+# Git metadata
+.git
+.gitignore
+
+# Gradle cache and build output (rebuilt inside Docker)
+.gradle
+build
+
+# Secrets and local configuration (never bake into images)
+.env
+.env.*
+db.properties
+src/main/resources/db.properties
+*.properties.local
+lost-and-found-db.properties
+
+# Documentation and reports
+*.md
+
+# IDE and OS files
+.idea
+.vscode
+*.iml
+.classpath
+.project
+.settings
+.DS_Store
+Thumbs.db
